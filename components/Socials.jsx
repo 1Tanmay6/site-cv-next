@@ -10,10 +10,10 @@ import {
 
 const socialLinks = [
   {
-    label: "Resume",
+    label: "Download resume",
     href: "/Tanmay_Patil_Resume_GenAI.pdf",
     icon: <RiFileTextLine />,
-    download: true,
+    download: "Tanmay_Patil_Resume.pdf",
   },
   {
     label: "LinkedIn",
@@ -46,7 +46,7 @@ const Socials = () => {
           href={social.href}
           aria-label={social.label}
           rel="noopener noreferrer"
-          download={social.download ? "" : undefined}
+          download={social.download}
           className="transition-all duration-300 hover:text-accent"
         >
           <span aria-hidden="true">{social.icon}</span>

@@ -49,6 +49,45 @@ import {
   SiGithub,
 } from "react-icons/si";
 
+const techGroupMeta = {
+  "GenAI & Agentic": {
+    icon: <FaRobot />,
+    badge:
+      "border-accent/40 bg-accent/10 text-accent shadow-[0_0_20px_-6px_rgba(77,228,221,0.9)]",
+    dot: "bg-accent",
+  },
+  "Data Science & ML": {
+    icon: <FaBrain />,
+    badge:
+      "border-violet-400/40 bg-violet-400/10 text-violet-300 shadow-[0_0_20px_-6px_rgba(167,139,250,0.9)]",
+    dot: "bg-violet-300",
+  },
+  "Cloud, MLOps & BI": {
+    icon: <FaCloud />,
+    badge:
+      "border-sky-400/40 bg-sky-400/10 text-sky-300 shadow-[0_0_20px_-6px_rgba(56,189,248,0.9)]",
+    dot: "bg-sky-300",
+  },
+  Databases: {
+    icon: <FaDatabase />,
+    badge:
+      "border-amber-400/40 bg-amber-400/10 text-amber-300 shadow-[0_0_20px_-6px_rgba(251,191,36,0.9)]",
+    dot: "bg-amber-300",
+  },
+  "Web & App Development": {
+    icon: <FaReact />,
+    badge:
+      "border-rose-400/40 bg-rose-400/10 text-rose-300 shadow-[0_0_20px_-6px_rgba(251,113,133,0.9)]",
+    dot: "bg-rose-300",
+  },
+  "Design & Tooling": {
+    icon: <FaFigma />,
+    badge:
+      "border-lime-400/40 bg-lime-400/10 text-lime-300 shadow-[0_0_20px_-6px_rgba(163,230,53,0.9)]",
+    dot: "bg-lime-300",
+  },
+};
+
 //  data
 const aboutData = [
   {
@@ -315,7 +354,7 @@ const About = () => {
             and supply chain — from ACE (ICLR 2026) to reconciliation and demand
             forecasting platforms. I focus on measurable, auditable systems.
           </motion.p>
-          {/* resume links */}
+          {/* resume link */}
           <motion.div
             variants={fadeIn("right", 0.4)}
             initial="hidden"
@@ -325,17 +364,10 @@ const About = () => {
           >
             <a
               href="/Tanmay_Patil_Resume_GenAI.pdf"
-              download
+              download="Tanmay_Patil_Resume.pdf"
               className="text-sm text-accent underline decoration-accent/40 hover:decoration-accent transition-all duration-300"
             >
-              Download GenAI / Agentic Resume
-            </a>
-            <a
-              href="/Tanmay_Patil_Resume_Data_Science.pdf"
-              download
-              className="text-sm text-accent underline decoration-accent/40 hover:decoration-accent transition-all duration-300"
-            >
-              Download Data Science / ML Resume
+              Download Resume
             </a>
           </motion.div>
 
@@ -435,35 +467,65 @@ const About = () => {
           >
             {aboutData[index].type === "tech" ? (
               <div className="flex flex-col w-full gap-y-5">
-                {aboutData[index].info.map((group) => (
-                  <div key={group.title} className="w-full">
-                    <div className="flex items-center mb-2 gap-x-2">
-                      <span
-                        aria-hidden="true"
-                        className="w-4 h-px bg-accent/60"
-                      />
-                      <h3 className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent/90">
-                        {group.title}
-                      </h3>
-                    </div>
-                    <ul className="flex flex-wrap gap-2">
-                      {group.items.map((tech) => (
-                        <li
-                          key={tech.name}
-                          className="inline-flex items-center gap-x-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-light text-white/80 transition-all duration-300 hover:border-accent/40 hover:bg-accent/10 hover:text-white"
+                {aboutData[index].info.map((group) => {
+                  const meta = techGroupMeta[group.title] || {
+                    icon: <FaProjectDiagram />,
+                    badge:
+                      "border-accent/40 bg-accent/10 text-accent shadow-[0_0_20px_-6px_rgba(77,228,221,0.9)]",
+                    dot: "bg-accent",
+                  };
+                  return (
+                    <div key={group.title} className="w-full">
+                      <div className="flex items-center mb-3 gap-x-3">
+                        <motion.span
+                          aria-hidden="true"
+                          whileHover={{ scale: 1.1, rotate: -8 }}
+                          transition={{ type: "spring", stiffness: 320, damping: 18 }}
+                          className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border text-sm ${meta.badge}`}
+                        >
+                          {meta.icon}
+                          <span
+                            className={`absolute -right-1 -top-1 h-2 w-2 rounded-full ${meta.dot} shadow-[0_0_10px_currentColor]`}
+                          />
+                          <span className="absolute -bottom-0.5 -left-0.5 h-1.5 w-1.5 rounded-full border border-white/25 bg-primary" />
+                        </motion.span>
+                        <h3 className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent/90">
+                          {group.title}
+                        </h3>
+                        <span
+                          aria-hidden="true"
+                          className="flex items-center gap-1 ml-0.5"
                         >
                           <span
-                            aria-hidden="true"
-                            className="text-sm text-accent"
+                            className={`h-1 w-1 rounded-full ${meta.dot} opacity-80`}
+                          />
+                          <span
+                            className={`h-1 w-1 rounded-full ${meta.dot} opacity-50`}
+                          />
+                          <span
+                            className={`h-1 w-1 rounded-full ${meta.dot} opacity-25`}
+                          />
+                        </span>
+                      </div>
+                      <ul className="flex flex-wrap gap-2">
+                        {group.items.map((tech) => (
+                          <li
+                            key={tech.name}
+                            className="group inline-flex items-center gap-x-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-light text-white/80 transition-all duration-300 hover:border-accent/40 hover:bg-accent/10 hover:text-white"
                           >
-                            {tech.icon}
-                          </span>
-                          {tech.name}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                            <span
+                              aria-hidden="true"
+                              className="text-sm text-accent transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+                            >
+                              {tech.icon}
+                            </span>
+                            {tech.name}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
               </div>
             ) : (
               aboutData[index].info.map((item, i) => {
