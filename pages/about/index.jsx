@@ -52,39 +52,21 @@ import {
 const techGroupMeta = {
   "GenAI & Agentic": {
     icon: <FaRobot />,
-    badge:
-      "border-accent/40 bg-accent/10 text-accent shadow-[0_0_20px_-6px_rgba(77,228,221,0.9)]",
-    dot: "bg-accent",
   },
   "Data Science & ML": {
     icon: <FaBrain />,
-    badge:
-      "border-violet-400/40 bg-violet-400/10 text-violet-300 shadow-[0_0_20px_-6px_rgba(167,139,250,0.9)]",
-    dot: "bg-violet-300",
   },
   "Cloud, MLOps & BI": {
     icon: <FaCloud />,
-    badge:
-      "border-sky-400/40 bg-sky-400/10 text-sky-300 shadow-[0_0_20px_-6px_rgba(56,189,248,0.9)]",
-    dot: "bg-sky-300",
   },
   Databases: {
     icon: <FaDatabase />,
-    badge:
-      "border-amber-400/40 bg-amber-400/10 text-amber-300 shadow-[0_0_20px_-6px_rgba(251,191,36,0.9)]",
-    dot: "bg-amber-300",
   },
   "Web & App Development": {
     icon: <FaReact />,
-    badge:
-      "border-rose-400/40 bg-rose-400/10 text-rose-300 shadow-[0_0_20px_-6px_rgba(251,113,133,0.9)]",
-    dot: "bg-rose-300",
   },
   "Design & Tooling": {
     icon: <FaFigma />,
-    badge:
-      "border-lime-400/40 bg-lime-400/10 text-lime-300 shadow-[0_0_20px_-6px_rgba(163,230,53,0.9)]",
-    dot: "bg-lime-300",
   },
 };
 
@@ -252,6 +234,14 @@ const aboutData = [
   {
     title: "Certifications",
     info: [
+      {
+        title: "Claude Certified Developer – Foundations (CCDV-F)",
+        stage: "Dec 2026",
+      },
+      {
+        title: "Claude Certified Architect – Foundations (CCAR-F)",
+        stage: "Dec 2026",
+      },
       {
         title: " NodeJS - The Complete Guide (MVC, REST APIs, GraphQL, Deno)",
         stage: "Jul 2023",
@@ -470,10 +460,9 @@ const About = () => {
                 {aboutData[index].info.map((group) => {
                   const meta = techGroupMeta[group.title] || {
                     icon: <FaProjectDiagram />,
-                    badge:
-                      "border-accent/40 bg-accent/10 text-accent shadow-[0_0_20px_-6px_rgba(77,228,221,0.9)]",
-                    dot: "bg-accent",
                   };
+                  const badgeClasses =
+                    "border-accent/40 bg-accent/10 text-accent shadow-[0_0_20px_-6px_rgba(77,228,221,0.9)]";
                   return (
                     <div key={group.title} className="w-full">
                       <div className="flex items-center mb-3 gap-x-3">
@@ -481,12 +470,10 @@ const About = () => {
                           aria-hidden="true"
                           whileHover={{ scale: 1.1, rotate: -8 }}
                           transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                          className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border text-sm ${meta.badge}`}
+                          className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border text-sm ${badgeClasses}`}
                         >
                           {meta.icon}
-                          <span
-                            className={`absolute -right-1 -top-1 h-2 w-2 rounded-full ${meta.dot} shadow-[0_0_10px_currentColor]`}
-                          />
+                          <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_currentColor]" />
                           <span className="absolute -bottom-0.5 -left-0.5 h-1.5 w-1.5 rounded-full border border-white/25 bg-primary" />
                         </motion.span>
                         <h3 className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent/90">
@@ -496,15 +483,9 @@ const About = () => {
                           aria-hidden="true"
                           className="flex items-center gap-1 ml-0.5"
                         >
-                          <span
-                            className={`h-1 w-1 rounded-full ${meta.dot} opacity-80`}
-                          />
-                          <span
-                            className={`h-1 w-1 rounded-full ${meta.dot} opacity-50`}
-                          />
-                          <span
-                            className={`h-1 w-1 rounded-full ${meta.dot} opacity-25`}
-                          />
+                          <span className="h-1 w-1 rounded-full bg-accent opacity-80" />
+                          <span className="h-1 w-1 rounded-full bg-accent opacity-50" />
+                          <span className="h-1 w-1 rounded-full bg-accent opacity-25" />
                         </span>
                       </div>
                       <ul className="flex flex-wrap gap-2">
@@ -529,10 +510,50 @@ const About = () => {
               </div>
             ) : (
               aboutData[index].info.map((item, i) => {
+                if (aboutData[index].title === "Highlights") {
+                  const [primaryImpact, ...supporting] = item.stage.split(" · ");
+                  return (
+                    <div
+                      key={i}
+                      className="flex w-full flex-col gap-1 text-left"
+                    >
+                      <div className="font-light text-white/65">
+                        {item.title}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                        <span className="font-medium text-accent">
+                          {primaryImpact}
+                        </span>
+                        {supporting.length > 0 ? (
+                          <span className="text-accent/65">
+                            · {supporting.join(" · ")}
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+                  );
+                }
+
+                if (aboutData[index].title === "Certifications") {
+                  return (
+                    <div
+                      key={i}
+                      className="flex w-full flex-col gap-0.5 text-left sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                    >
+                      <div className="font-light text-white/70">
+                        {item.title}
+                      </div>
+                      <div className="shrink-0 text-xs text-white/45 sm:text-sm">
+                        {item.stage}
+                      </div>
+                    </div>
+                  );
+                }
+
                 return (
                   <div
                     key={i}
-                    className="flex flex-col flex-wrap md:flex-row max-w-full gap-x-2 item-center text-white/60"
+                    className="flex w-full flex-col flex-wrap md:flex-row items-center gap-x-2 text-white/60"
                   >
                     <div className="mb-2 font-light md:mb-0 ">{item.title}</div>
                     <div className="hidden md:flex">-</div>
