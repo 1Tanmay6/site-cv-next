@@ -293,7 +293,7 @@ const About = () => {
       </motion.div>
       <div className="container flex flex-col items-center mx-auto xl:flex-row xl:items-start gap-x-6">
         {/*Text */}
-        <div className="relative z-10 flex flex-col justify-start flex-1 xl:bg-linear-to-r xl:from-primary xl:via-primary/85 xl:to-transparent xl:pr-8 xl:rounded-2xl">
+        <div className="relative z-10 flex flex-col justify-start flex-1 xl:h-[600px] xl:bg-linear-to-r xl:from-primary xl:via-primary/85 xl:to-transparent xl:pr-8 xl:rounded-2xl">
           <motion.h2
             variants={fadeIn("right", 0.2)}
             initial="hidden"
@@ -398,7 +398,7 @@ const About = () => {
           initial="hidden"
           animate="show"
           exit="hidden"
-          className="flex flex-col w-full xl:max-w-[48%] h-auto xl:h-[520px]"
+          className="flex flex-col w-full xl:max-w-[48%] h-auto xl:h-[600px]"
         >
           <div
             role="tablist"
@@ -431,7 +431,7 @@ const About = () => {
             id={`about-panel-${index}`}
             aria-labelledby={`about-tab-${index}`}
             tabIndex={0}
-            className="flex flex-col items-center w-full px-1 py-2 overflow-visible xl:overflow-auto xl:py-6 gap-y-4 scrollbar-thin rounded-lg focus:outline-none focus-visible:ring-1 focus-visible:ring-accent/40"
+            className="flex flex-col items-center w-full flex-1 min-h-0 px-1 py-2 overflow-visible xl:overflow-auto xl:py-6 gap-y-4 scrollbar-thin rounded-lg focus:outline-none focus-visible:ring-1 focus-visible:ring-accent/40"
           >
             {aboutData[index].type === "tech" ? (
               <div className="flex flex-col w-full gap-y-5">

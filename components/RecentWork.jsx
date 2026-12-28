@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { BsArrowRight } from "react-icons/bs";
 import { HiChevronDown } from "react-icons/hi2";
 
@@ -286,12 +287,16 @@ const experienceGroups = [
   },
 ];
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, onOpen, onClose }) => {
   return (
     <article
       tabIndex={0}
       onClick={(event) => event.currentTarget.focus()}
-      className="group relative flex flex-col h-full min-h-[240px] p-5 transition-all duration-300 border rounded-lg border-white/10 bg-[rgba(65,47,123,0.15)] hover:-translate-y-0.5 hover:border-accent/40 hover:bg-[rgba(89,6,169,0.15)] focus:outline-none focus-visible:ring-1 focus-visible:ring-accent/40"
+      onMouseEnter={onOpen}
+      onMouseLeave={onClose}
+      onFocus={onOpen}
+      onBlur={onClose}
+      className="group/card relative flex flex-col h-full min-h-[240px] p-5 transition-all duration-300 border rounded-lg border-white/10 bg-[rgba(65,47,123,0.15)] hover:z-10 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-[rgba(89,6,169,0.15)] focus:outline-none focus-visible:ring-1 focus-visible:ring-accent/40"
     >
       <div className="flex flex-col h-full">
         <div className="flex items-start justify-between gap-3 mb-3">
@@ -323,56 +328,20 @@ const ProjectCard = ({ project }) => {
             </li>
           ))}
         </ul>
-        <span className="inline-flex items-center mt-4 text-[9px] uppercase tracking-[0.18em] text-white/50 transition-colors duration-300 group-hover:text-accent">
-          <span className="md:hidden">Tap for details</span>
-          <span className="hidden md:inline">Hover for details</span>
+        <span className="inline-flex items-center mt-4 text-[9px] uppercase tracking-[0.18em] text-white/50 transition-colors duration-300 group-hover/card:text-accent">
+          <span className="md:hidden">Tap to expand</span>
+          <span className="hidden md:inline">Hover to expand</span>
         </span>
       </div>
 
       <span className="sr-only">{projectDetails[project.title]}</span>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex flex-col justify-between overflow-hidden rounded-lg border border-accent/30 bg-primary/95 p-5 opacity-0 translate-y-3 backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
-      >
-        <div>
-          <div className="flex items-start justify-between gap-3">
-            <span className="text-[9px] uppercase tracking-[0.18em] text-accent">
-              {project.meta}
-            </span>
-            {project.status ? (
-              <span className="shrink-0 rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] text-accent">
-                {project.status}
-              </span>
-            ) : null}
-          </div>
-          <h5 className="mt-2 text-base font-medium text-white">
-            {project.title}
-          </h5>
-          <p className="mt-1 text-sm font-medium text-accent">
-            {project.impact}
-          </p>
-          <p className="mt-3 text-[11px] leading-relaxed text-white/70">
-            {projectDetails[project.title] || project.description}
-          </p>
-        </div>
-        <ul className="flex flex-wrap gap-2 mt-4">
-          {project.tags.map((tag) => (
-            <li
-              key={tag}
-              className="px-2 py-1 text-[9px] uppercase tracking-[0.12em] border rounded-full border-white/15 text-white/60"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
-      </div>
     </article>
   );
 };
 
 const RecentWork = () => {
   const [activeFeature, setActiveFeature] = useState(0);
+  const [hoveredProject, setHoveredProject] = useState(null);
   const feature = featuredWork[activeFeature];
 
   const openChapter = (groupId) => {
@@ -401,6 +370,8 @@ const RecentWork = () => {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveFeature(i)}
+                onMouseEnter={() => setActiveFeature(i)}
+                onFocus={() => setActiveFeature(i)}
                 aria-pressed={activeFeature === i}
                 className={`group flex w-full items-start gap-3 rounded-xl border p-4 text-left transition-all duration-300 ${
                   activeFeature === i
@@ -507,7 +478,12 @@ const RecentWork = () => {
             <div className="p-5 border-t border-white/10">
               <div className="grid gap-4 md:grid-cols-2">
                 {group.projects.map((project) => (
-                  <ProjectCard key={project.title} project={project} />
+                  <ProjectCard
+                    key={project.title}
+                    project={project}
+                    onOpen={() => setHoveredProject(project)}
+                    onClose={() => setHoveredProject(null)}
+                  />
                 ))}
               </div>
 
@@ -526,6 +502,70 @@ const RecentWork = () => {
           </details>
         ))}
       </section>
+
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {hoveredProject ? (
+              <motion.div
+                key="project-preview"
+                aria-hidden="true"
+                className="pointer-events-none fixed inset-0 z-[80] flex items-center justify-center p-4 md:p-8"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div className="absolute inset-0 bg-primary/75 backdrop-blur-md" />
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 10 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-accent/30 bg-primary p-6 shadow-2xl shadow-black/60 md:p-8"
+                >
+                  <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent/10 blur-3xl" />
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+                    Project details
+                  </span>
+                  <div className="flex items-start justify-between gap-4 mt-3">
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-accent/80">
+                        {hoveredProject.meta}
+                      </p>
+                      <h4 className="mt-2 text-2xl font-semibold text-white md:text-3xl">
+                        {hoveredProject.title}
+                      </h4>
+                    </div>
+                    {hoveredProject.status ? (
+                      <span className="shrink-0 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-[9px] uppercase tracking-[0.14em] text-accent">
+                        {hoveredProject.status}
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-3 text-base font-medium text-accent">
+                    {hoveredProject.impact}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-white/70">
+                    {projectDetails[hoveredProject.title] ||
+                      hoveredProject.description}
+                  </p>
+                  <ul className="flex flex-wrap gap-2 mt-5">
+                    {hoveredProject.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-full border border-white/15 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-white/60"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>,
+          document.body,
+        )}
     </div>
   );
 };
